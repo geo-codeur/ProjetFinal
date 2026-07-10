@@ -1,0 +1,84 @@
+Cahier des charges - Projet Bibliothèque numérique
+
+1. Contexte du projet
+---------------------
+Le projet est une application web de type bibliothèque numérique accessible depuis un navigateur, développée en PHP, HTML, CSS et JavaScript, avec une base de données MySQL.
+
+2. Objectif
+-----------
+Permettre à des utilisateurs de se connecter et de consulter un catalogue de livres, de rechercher des œuvres, de voir la fiche détaillée d'un livre et de gérer une liste de lecture personnelle.
+
+3. Utilisateurs
+---------------
+- Lecteur : utilisateur authentifié qui peut rechercher, consulter et enregistrer des livres dans sa liste de lecture.
+- Administrateur (compte de démonstration) : compte existant dans la base pour accès général.
+
+4. Fonctionnalités principales
+-----------------------------
+- Authentification
+  - Page de connexion accessible via `login.php`.
+  - Vérification d'adresse e-mail et de mot de passe en base de données.
+  - Redirection vers `home.php` après authentification.
+
+- Accueil
+  - Page d'accueil `home.php` affichant un message de bienvenue personnalisé.
+  - Barre de navigation vers l'accueil, la recherche, la liste de lecture et la déconnexion.
+  - Formulaire de recherche par titre, auteur ou genre.
+  - Affichage de suggestions de recherche.
+
+- Recherche de livres
+  - Page `results.php` affichant les résultats de la recherche.
+  - Recherche basée sur un mot-clé saisi par l'utilisateur.
+
+- Fiche détaillée du livre
+  - Page `details.php` montrant les informations complètes d'un livre.
+  - Ajout ou retrait du livre à la liste de lecture.
+
+- Liste de lecture
+  - Page `wishlist.php` affichant les livres ajoutés par l'utilisateur.
+  - Suppression de livres de la liste de lecture.
+
+- Déconnexion
+  - Page `logout.php` pour terminer la session et rediriger vers le login.
+
+5. Structure de la base de données
+----------------------------------
+- Table `lecteurs`
+  - id, nom, prenom, mail, mot_de_passe (SHA-256), date_creation.
+- Table `livres`
+  - id, titre, auteur, annee, genre, nombre_pages, description, couleur_couverture.
+- Table `liste_lecture`
+  - id, lecteur_id, livre_id, date_creation.
+
+6. Données de démonstration
+---------------------------
+- admin@example.com / admin123
+- jean.doe@example.com / Livre2026!
+- camaraseydi128@gmail.com / 551204
+
+7. Environnement technique
+--------------------------
+- Langages : PHP, HTML, CSS, JavaScript.
+- Base de données : MySQL avec script d'initialisation `database.sql`.
+- Fichiers principaux :
+  - `login.php`, `home.php`, `results.php`, `details.php`, `wishlist.php`, `logout.php`.
+  - `php_connect.php` pour la connexion à MySQL.
+  - `functions.php` pour la logique de récupération et gestion des données.
+  - `styles.css` pour la mise en forme.
+
+8. Contraintes et recommandations
+---------------------------------
+- Sécuriser la gestion des sessions PHP.
+- Hasher les mots de passe avec SHA-256 avant stockage.
+- Assurer la validation côté serveur des entrées utilisateur.
+- Préserver l'accessibilité et le responsive design dans le CSS.
+- Ne pas exposer les informations sensibles dans les fichiers publics.
+
+9. Évolutions possibles
+-----------------------
+- Ajout d'un système d'inscription utilisateur.
+- Gestion de rôles (administrateur / lecteur).
+- Pagination des résultats de recherche.
+- Mise en place d'un moteur de recherche avancé.
+- Ajout de catégories et filtres.
+- Amélioration de l'interface graphique et de l'expérience utilisateur.
